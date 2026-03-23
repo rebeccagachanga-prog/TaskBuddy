@@ -1,0 +1,128 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #4988C4;
+  display: flex;
+  justify-content: center;
+  padding-top: 50px;
+  flex-direction: column;
+  flex-wrap: wrap;
+}
+
+.container {
+  background: linear-gradient(#0F2854,#1C4D8D);
+  padding: 20px;
+  border-radius: 10px;
+  width: 60%;
+  box-shadow: 0 0 10px #030408;
+  justify-content: space-between;
+  margin-left: 20%;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #BDE8F5;
+}
+
+/* Input/Search container */
+.input-group {
+  display: flex;
+  gap: 5px; /* space between input and button */
+  margin-bottom: 10px; /* space between input group and task container */
+}
+
+input {
+  flex: 1;
+  padding: 8px;
+  margin-right: 5px;
+  border: 1px solid #ddd4d4;
+  border-radius: 5px;
+}
+
+button {
+  padding: 8px 12px;
+  cursor: pointer;
+  border: none;
+  border-radius: 5px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Task cards container (separate from input) */
+/* Separate task cards from input area */
+#task-container {
+  display: flexbox;
+  flex-direction: column; /* stack cards vertically */
+  gap: 30px;              /* space between cards */
+  margin-top: 20px;       /* space below input container */
+  padding-left: 10px;
+}
+
+/* Task card style */
+.task-card {
+  width: 40%;
+  padding: 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Hover animation for cards */
+.task-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px #00000000;
+}
+
+/* Pending vs Completed colors */
+.task-card.pending {
+  background-color: #BDE8F5; /* yellow for pending */
+}
+
+.task-card.completed {
+  background-color: #1C4D8D; /* green for completed */
+}
+
+.task-title {
+  font-weight: 500;
+  flex: 1;
+  color: #0F2854;
+}
+
+.task-title.completed {
+  text-decoration: line-through;
+  color: #BDE8F5;
+}
+
+/* Buttons container */
+.task-buttons button {
+  margin-left: 5px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.complete-btn { background-color: #4988C4; color: white; }
+.edit-btn { background-color: #4988C4; color: white; }
+.delete-btn { background-color: #4988C4; color: white; }
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .input-group input[type="text"], 
+  .input-group input[type="time"] {
+    flex: 1 1 100%;
+  }
+
+  .task-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-buttons {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
